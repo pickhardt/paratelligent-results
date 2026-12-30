@@ -12,6 +12,9 @@ $$\lambda_1(X) \le \lambda_1(B) \approx 3.838887,$$
 with equality only when $X$ is isometric to $B$. Here $\lambda_1$ is the first positive eigenvalue of
 the Laplacian. So $B$ has the largest spectral gap in genus two, as had been conjectured.
 
+(Also check out the companion result in genus three:
+[the Klein quartic](../klein-quartic-maximizes-first-laplace-eigenvalue-genus-three/).)
+
 There is also a stability estimate. If $\lambda_1(X) \ge 3.838886$, then $X$ is a harmonic
 deformation of $B$ of $L^2$ norm $t < 0.032845$, and $\lambda_1(B) - \lambda_1(X) \ge 0.0648\,t^2$.
 

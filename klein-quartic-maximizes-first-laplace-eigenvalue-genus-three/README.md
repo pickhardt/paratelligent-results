@@ -14,8 +14,8 @@ with equality only when $X$ is isometric to $K$. Here $\lambda_1$ is the first p
 the Laplacian. It measures how well connected a surface is, so $K$ has the largest spectral gap in
 genus three.
 
-The companion result in genus two is
-[the Bolza surface](../bolza-surface-maximizes-first-laplace-eigenvalue-genus-two/).
+(Also check out the companion result in genus two:
+[the Bolza surface](../bolza-surface-maximizes-first-laplace-eigenvalue-genus-two/).)
 
 ## How the proof works
 
