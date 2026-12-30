@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+target/
+.lake/
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.tex
+paper.md
+Makefile

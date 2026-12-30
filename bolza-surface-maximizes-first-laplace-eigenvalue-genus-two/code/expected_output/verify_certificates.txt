@@ -1,0 +1,11 @@
+Dual degree 19, gap 3.83888
+Q(0), r, gain, final margin -7.489228501317348 11.218342541680265 7.489253297400328 2.479608297911699e-05
+Minimum holomorphic coefficient 5.156775735810736e-18
+Positive Bernstein leaf counts and max depths Q, T (92, 29) (48, 17)
+Exact dual inequalities passed.
+Dual degree 39, gap 3.838886
+Low c3, c5, two margins 0.008190855242794295 0.007096735060284987 1.1496054668460821e-09 1.265499308056325e-10
+Q(0), r, gain, final margin -4.907278132797427e-08 4.91993312587799e-08 4.91993312587799e-08 1.265499308056325e-10
+Minimum holomorphic coefficient 5.1567278022518426e-18
+Positive Bernstein leaf counts and max depths Q, T (137, 23) (60, 20)
+Exact dual inequalities passed.

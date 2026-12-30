@@ -1,0 +1,24 @@
+proportional-scaling optimum:  beta = 1+sqrt2 = 2.414214, alpha = beta/sqrt2 = 1.707107
+  exponent  1/beta + alpha/beta^2 + 1/(2 alpha) = 1.000000000000   (claim: exactly 1)
+  F(alpha,beta) = 0.15238065   (sqrt2-1)/e = 0.15238065
+  grid search over (0.1,6]x(0.3,8]:  max 0.15238056 at alpha=1.710 beta=2.415
+
+finite r, q = least odd prime >= beta*r, m = round(alpha*r^2):
+     r        q           m    r * bound
+    10       29         171     0.153113
+    25       61        1067     0.154291
+    50      127        4268     0.153026
+   100      241       17071     0.152869
+   200      487       68284     0.152615
+   400      967      273137     0.152503
+   800     1931     1092548     0.152442
+  1600     3863     4370193     0.152411
+  3200     7727    17480773     0.152396
+                      limit     0.152381
+
+for comparison, the explicit parameters of Theorem 5.1 (q in (2r,4r], m = 2r^2):
+  r=10    q=23     m=200       r*bound = 0.154500   (Theorem 5.1 states only 3/256 = 0.011719)
+  r=100   q=211    m=20000     r*bound = 0.147096   (Theorem 5.1 states only 3/256 = 0.011719)
+  r=1000  q=2003   m=2000000   r*bound = 0.143407   (Theorem 5.1 states only 3/256 = 0.011719)
+
+ALL CHECKS PASSED

@@ -1,0 +1,185 @@
+Bolza.Geo.CenterInputs fields [mark, sides, res, trace, meas]
+Bolza.Geo.CentralSpectral fields [mark, sides, res, trace, meas]
+Bolza.Geo.CentralBasis fields [mark, sides, basis, trace]
+Bolza.Geo.MarkedPeriods fields [hom, paths, periods, tests, torelli, H, eh]
+Bolza.Geo.PeriodFrame fields [hom, paths, primitives, pairing, torelli]
+Bolza.Geo.BettiPeriods fields [a, bound, contour, H, eh]
+Bolza.Geo.ContourPeriods fields [a, ex, contour, H, eh]
+Bolza.Geo.ClassicalPeriods fields [a, k, ex, H, eh]
+Bolza.Geo.RawPeriods fields [a, k, ex, u, H, eh]
+def Bolza.Geo.DiskExistence : Prop :=
+∀ (q : Quintic), ∃ t, Bolza.Crossing.OrdinaryProjection q t.cover
+def Bolza.Geo.ScalarResolution : Prop :=
+∀ (q : Quintic) (t : UniformDisk q),
+  Bolza.Crossing.OrdinaryProjection q t.cover →
+    Nonempty (Bolza.Quasi.Surface.DiskBasis (Bolza.Quasi.Surface.area t.ν) t.cover)
+def Bolza.Geo.HeatKernel : (b : UniformDisk Quintic.base) →
+  Bolza.Quasi.Surface.DiskBasis (Bolza.Quasi.Surface.area b.ν) b.cover → Prop :=
+fun b u =>
+  ∃ K,
+    Continuous K ∧
+      (∀ (x : Quintic.base.Curve), HasSum (fun i => Bolza.heat (u.lam i) * u.φ i x ^ 2) (K x - (4 * Real.pi)⁻¹)) ∧
+        ∀ (x : Quintic.base.Curve),
+          HasSum (fun z => Bolza.Thermal.kernel (Bolza.Thermal.Geom.d ↑z))
+            (K x - Bolza.Thermal.diagonal / (4 * Real.pi))
+def Bolza.Geo.Natural.AffinePeriods : IntegralHomology → ((q : Quintic) → Paths q) → Prop :=
+fun hom paths =>
+  ∀ (q : Quintic) (j : Fin 2) (γ : ℝ → q.Curve),
+    Natural.Arc γ →
+      γ 1 = γ 0 →
+        ∫ (t : ℝ) in Set.Ioc 0 1, Natural.affineIntegrand q (fun x => x ^ ↑j) γ t =
+          ∑ i, ↑(hom.read q (fun t => γ ↑t) i) * (paths q).period (fun z => z ^ ↑j) i
+def Bolza.Geo.Paths.MonicPairing : {q : Quintic} → Paths q → Prop :=
+fun {q} p =>
+  ∀ (i j : Fin 2),
+    SheetPair.Relation q.f (SheetPair.form fun z => z ^ ↑i) (SheetPair.form fun z => z ^ ↑j) (p.period fun z => z ^ ↑i)
+      (p.period fun z => z ^ ↑j)
+structure Bolza.Geo.MarkedPeriods : Type
+number of parameters: 0
+fields:
+  Bolza.Geo.MarkedPeriods.hom : IntegralHomology
+  Bolza.Geo.MarkedPeriods.paths : (p : Quintic) → Paths p
+  Bolza.Geo.MarkedPeriods.periods : Natural.AffinePeriods self.hom self.paths
+  Bolza.Geo.MarkedPeriods.tests : ∀ (q : Quintic), (self.paths q).MonicPairing
+  Bolza.Geo.MarkedPeriods.torelli : ∀ (p q : Quintic),
+      (∃ g, g.carries (LinearMap.range (self.paths p).columns) (LinearMap.range (self.paths q).columns)) →
+        ∃ m, m.act '' p.branch = q.branch
+  Bolza.Geo.MarkedPeriods.H : SurfaceLaw
+  Bolza.Geo.MarkedPeriods.eh : ClassicalEhresmann
+constructor:
+  Bolza.Geo.MarkedPeriods.mk (hom : IntegralHomology) (paths : (p : Quintic) → Paths p)
+    (periods : Natural.AffinePeriods hom paths) (tests : ∀ (q : Quintic), (paths q).MonicPairing)
+    (torelli :
+      ∀ (p q : Quintic),
+        (∃ g, g.carries (LinearMap.range (paths p).columns) (LinearMap.range (paths q).columns)) →
+          ∃ m, m.act '' p.branch = q.branch)
+    (H : SurfaceLaw) (eh : ClassicalEhresmann) : MarkedPeriods
+def Bolza.Geo.RealizesGap : Moduli → ℝ → Prop :=
+fun x r => ∃ q t v, q.moduli = x ∧ Bolza.Crossing.OrdinaryProjection q t.cover ∧ v.lam 0 = r
+def Bolza.Geo.firstEigenvalue : Moduli → ℝ :=
+fun x => sInf {r | RealizesGap x r}
+Bolza.Geo.UniformDisk.betti (b : UniformDisk Quintic.base) (o : Bolza.Crossing.OrdinaryProjection Quintic.base b.cover)
+  (x : Quintic.base.Curve) (s : Bolza.Quasi.Mirrors.Oct.Presentation (b.cover x)) : SmoothH1.BettiBound
+Bolza.Geo.PeriodFrame.contour (a : PeriodFrame) (bound : SmoothH1.BettiBound) {ρ : Bolza.PeriodSym.Curve.Point → ℝ}
+  {d : Density ρ} (u : Energy d) : MonicContour a.reference
+Bolza.Geo.Natural.localPotentials {q : Quintic} {f : ℂ → ℂ} (hf : q.FirstKind f) : Natural.Potentials q f
+Bolza.Geo.Natural.Potentials.affine_ae {q : Quintic} {f : ℂ → ℂ} {γ : ℝ → q.Curve} (A : Natural.Potentials q f)
+  (h : Natural.Arc γ) : A.onArc γ =ᵐ[MeasureTheory.volume.restrict (Set.Ioc 0 1)] Natural.affineIntegrand q f γ
+Bolza.Geo.Quintic.FirstKind.linear {q : Quintic} {f : ℂ → ℂ} (h : q.FirstKind f) :
+  ∃ c d, ∀ (x : ℂ), q.f x ≠ 0 → f x = c + d * x
+Bolza.Geo.Paths.MonicPairing.full {q : Quintic} {p : Paths q} (h : p.MonicPairing) : p.Pairing
+Bolza.Geo.MarkedPeriods.toBetti (l : MarkedPeriods) {q : Quintic} (b : UniformDisk q) (e : q = Quintic.base)
+  (mark : q.Curve) (sides : Bolza.Quasi.Mirrors.Oct.Presentation (b.cover mark))
+  (o : Bolza.Crossing.OrdinaryProjection q b.cover) : BettiPeriods
+Bolza.Geo.MarkedPeriods.available_iff {q : Quintic} (b : UniformDisk q) (e : q = Quintic.base) (mark : q.Curve)
+  (sides : Bolza.Quasi.Mirrors.Oct.Presentation (b.cover mark)) (o : Bolza.Crossing.OrdinaryProjection q b.cover) :
+  Nonempty MarkedPeriods ↔ Nonempty ClassicalPeriods
+Bolza.Geo.same_eigenvalue {P Q : Quintic} (b : UniformDisk P) (t : UniformDisk Q)
+  (u : Bolza.Quasi.Surface.DiskBasis (Bolza.Quasi.Surface.area b.ν) b.cover)
+  (v : Bolza.Quasi.Surface.DiskBasis (Bolza.Quasi.Surface.area t.ν) t.cover)
+  (ob : Bolza.Crossing.OrdinaryProjection P b.cover) (ot : Bolza.Crossing.OrdinaryProjection Q t.cover)
+  (e : Q.moduli = P.moduli) : v.lam 0 = u.lam 0
+Bolza.Geo.HeatKernel.trace {b : UniformDisk Quintic.base}
+  {u : Bolza.Quasi.Surface.DiskBasis (Bolza.Quasi.Surface.area b.ν) b.cover} (k : HeatKernel b u) :
+  Bolza.Thermal.DiskTrace b.ν b.cover u.lam
+Bolza.Geo.MarkedComparison.strict_pair {q : Quintic} (b : UniformDisk Quintic.base) (t : UniformDisk q)
+  (normal : q.Normal) (ne : q.moduli ≠ Quintic.base.moduli) (mark : Quintic.base.Curve)
+  (sides : Bolza.Quasi.Mirrors.Oct.Presentation (b.cover mark))
+  (u : Bolza.Quasi.Surface.DiskBasis (Bolza.Quasi.Surface.area b.ν) b.cover)
+  (trace : Bolza.Thermal.DiskTrace b.ν b.cover u.lam) (ob : Bolza.Crossing.OrdinaryProjection Quintic.base b.cover)
+  (ot : Bolza.Crossing.OrdinaryProjection q t.cover) (l : MarkedPeriods)
+  (v : Bolza.Quasi.Surface.DiskBasis (Bolza.Quasi.Surface.area t.ν) t.cover) : v.lam 0 < u.lam 0
+Bolza.Geo.MarkedComparison.first_eigenvalue {D : ChosenDisks} (s : CentralBasis D) (o : OrdinaryDisks D)
+  (l : MarkedPeriods) (b : ScalarSpectra D) (x : Moduli)
+  (v : Bolza.Quasi.Surface.DiskBasis (Bolza.Quasi.Surface.area (familyOn D x).ν) (familyOn D x).cover) :
+  v.lam 0 ≤ s.basis.lam 0 ∧ (v.lam 0 = s.basis.lam 0 ↔ x = Quintic.base.moduli)
+Bolza.Geo.MarkedComparison.maximizer {D : ChosenDisks} (s : CentralBasis D) (o : OrdinaryDisks D) (l : MarkedPeriods)
+  (b : ScalarSpectra D) (x : Moduli) :
+  gapOf (familyOn D) x ≤ gapOf (familyOn D) Quintic.base.moduli ∧
+    (gapOf (familyOn D) x = gapOf (familyOn D) Quintic.base.moduli ↔ x = Quintic.base.moduli)
+Bolza.Geo.MarkedComparison.quantitative {D : ChosenDisks} (s : CentralBasis D) (o : OrdinaryDisks D) (l : MarkedPeriods)
+  (b : ScalarSpectra D) (x : Moduli) (high : 3.838886 ≤ gapOf (familyOn D) x) :
+  ∃ r,
+    0 ≤ r ∧
+      r < 32845e-6 ∧
+        Deformed ⋯ x r ∧
+          (r = 0 → x = Quintic.base.moduli) ∧
+            gapOf (familyOn D) x - gapOf (familyOn D) Quintic.base.moduli ≤ -648e-4 * r ^ 2
+Bolza.Geo.MarkedComparison.near {D : ChosenDisks} (s : CentralBasis D) (o : OrdinaryDisks D) (l : MarkedPeriods)
+  (b : ScalarSpectra D) (x : Moduli) {ε : ℝ} (budget : ε ≤ 79484e-11)
+  (close : gapOf (familyOn D) Quintic.base.moduli - gapOf (familyOn D) x ≤ ε) :
+  ∃ r, Deformed ⋯ x r ∧ 0 ≤ r ∧ r < 32845e-6 ∧ r ≤ √(ε / 648e-4) ∧ (r = 0 ↔ x = Quintic.base.moduli)
+Bolza.Geo.MarkedComparison.strict {q : Quintic} (b : UniformDisk Quintic.base) (mark : Quintic.base.Curve)
+  (sides : Bolza.Quasi.Mirrors.Oct.Presentation (b.cover mark))
+  (u : Bolza.Quasi.Surface.DiskBasis (Bolza.Quasi.Surface.area b.ν) b.cover)
+  (trace : Bolza.Thermal.DiskTrace b.ν b.cover u.lam) (ob : Bolza.Crossing.OrdinaryProjection Quintic.base b.cover)
+  (l : MarkedPeriods) (t : UniformDisk q) (ot : Bolza.Crossing.OrdinaryProjection q t.cover)
+  (v : Bolza.Quasi.Surface.DiskBasis (Bolza.Quasi.Surface.area t.ν) t.cover) (ne : q.moduli ≠ Quintic.base.moduli) :
+  v.lam 0 < u.lam 0
+Bolza.Geo.MarkedComparison.pair {q : Quintic} (b : UniformDisk Quintic.base) (mark : Quintic.base.Curve)
+  (sides : Bolza.Quasi.Mirrors.Oct.Presentation (b.cover mark))
+  (u : Bolza.Quasi.Surface.DiskBasis (Bolza.Quasi.Surface.area b.ν) b.cover)
+  (trace : Bolza.Thermal.DiskTrace b.ν b.cover u.lam) (ob : Bolza.Crossing.OrdinaryProjection Quintic.base b.cover)
+  (l : MarkedPeriods) (t : UniformDisk q) (ot : Bolza.Crossing.OrdinaryProjection q t.cover)
+  (v : Bolza.Quasi.Surface.DiskBasis (Bolza.Quasi.Surface.area t.ν) t.cover) :
+  v.lam 0 ≤ u.lam 0 ∧ (v.lam 0 = u.lam 0 ↔ q.moduli = Quintic.base.moduli)
+Bolza.Geo.MarkedComparison.stability_measured {q : Quintic} (b : UniformDisk Quintic.base) (t : UniformDisk q)
+  (ne : q.moduli ≠ Quintic.base.moduli) (mark : Quintic.base.Curve)
+  (sides : Bolza.Quasi.Mirrors.Oct.Presentation (b.cover mark))
+  (u : Bolza.Quasi.Surface.DiskBasis (Bolza.Quasi.Surface.area b.ν) b.cover)
+  (trace : Bolza.Thermal.DiskTrace b.ν b.cover u.lam) (ob : Bolza.Crossing.OrdinaryProjection Quintic.base b.cover)
+  (ot : Bolza.Crossing.OrdinaryProjection q t.cover) (l : MarkedPeriods)
+  (v : Bolza.Quasi.Surface.DiskBasis (Bolza.Quasi.Surface.area t.ν) t.cover) (high : 3.838886 ≤ v.lam 0) :
+  ∃ ρ,
+    ∃ (d : Density ρ),
+      ∃ r,
+        MeasureTheory.MeasurePreserving (⇑Quintic.basePoint) (Bolza.Quasi.Surface.area b.ν) (SheetArea.measure ρ) ∧
+          0 < r ∧ r < 32845e-6 ∧ Deformed d q.moduli r ∧ v.lam 0 - u.lam 0 ≤ -648e-4 * r ^ 2
+Bolza.Geo.MarkedComparison.close_pair {q : Quintic} (b : UniformDisk Quintic.base) (mark : Quintic.base.Curve)
+  (sides : Bolza.Quasi.Mirrors.Oct.Presentation (b.cover mark))
+  (u : Bolza.Quasi.Surface.DiskBasis (Bolza.Quasi.Surface.area b.ν) b.cover)
+  (trace : Bolza.Thermal.DiskTrace b.ν b.cover u.lam) (ob : Bolza.Crossing.OrdinaryProjection Quintic.base b.cover)
+  (l : MarkedPeriods) (t : UniformDisk q) (ot : Bolza.Crossing.OrdinaryProjection q t.cover)
+  (v : Bolza.Quasi.Surface.DiskBasis (Bolza.Quasi.Surface.area t.ν) t.cover) (ne : q.moduli ≠ Quintic.base.moduli)
+  {ε : ℝ} (budget : ε ≤ 79484e-11) (close : u.lam 0 - v.lam 0 ≤ ε) :
+  ∃ ρ,
+    ∃ (d : Density ρ),
+      ∃ r,
+        MeasureTheory.MeasurePreserving (⇑Quintic.basePoint) (Bolza.Quasi.Surface.area b.ν) (SheetArea.measure ρ) ∧
+          0 < r ∧ r < 32845e-6 ∧ Deformed d q.moduli r ∧ r ≤ √(ε / 648e-4)
+Bolza.Geo.MarkedComparison.maximum (b : UniformDisk Quintic.base) (mark : Quintic.base.Curve)
+  (sides : Bolza.Quasi.Mirrors.Oct.Presentation (b.cover mark))
+  (u : Bolza.Quasi.Surface.DiskBasis (Bolza.Quasi.Surface.area b.ν) b.cover)
+  (trace : Bolza.Thermal.DiskTrace b.ν b.cover u.lam) (ob : Bolza.Crossing.OrdinaryProjection Quintic.base b.cover)
+  (l : MarkedPeriods) (existence : SpectralExistence) (x : Moduli) :
+  firstEigenvalue x ≤ firstEigenvalue Quintic.base.moduli ∧
+    (firstEigenvalue x = firstEigenvalue Quintic.base.moduli ↔ x = Quintic.base.moduli)
+Bolza.Geo.bolza (b : UniformDisk Quintic.base) (mark : Quintic.base.Curve)
+  (sides : Bolza.Quasi.Mirrors.Oct.Presentation (b.cover mark))
+  (ob : Bolza.Crossing.OrdinaryProjection Quintic.base b.cover)
+  (u : Bolza.Quasi.Surface.DiskBasis (Bolza.Quasi.Surface.area b.ν) b.cover) (kernel : HeatKernel b u)
+  (disks : DiskExistence) (scalar : ScalarResolution) (l : MarkedPeriods) (x : Moduli) :
+  firstEigenvalue x ≤ firstEigenvalue Quintic.base.moduli ∧
+    (firstEigenvalue x = firstEigenvalue Quintic.base.moduli ↔ x = Quintic.base.moduli)
+Bolza.Geo.bolza_stability (b : UniformDisk Quintic.base) (mark : Quintic.base.Curve)
+  (sides : Bolza.Quasi.Mirrors.Oct.Presentation (b.cover mark))
+  (ob : Bolza.Crossing.OrdinaryProjection Quintic.base b.cover)
+  (u : Bolza.Quasi.Surface.DiskBasis (Bolza.Quasi.Surface.area b.ν) b.cover) (kernel : HeatKernel b u)
+  (disks : DiskExistence) (scalar : ScalarResolution) (l : MarkedPeriods) :
+  ∃ ρ,
+    ∃ (d : Density ρ),
+      ∀ (x : Moduli),
+        (3.838886 ≤ firstEigenvalue x →
+            ∃ r,
+              0 ≤ r ∧
+                r < 32845e-6 ∧
+                  Deformed d x r ∧
+                    (r = 0 ↔ x = Quintic.base.moduli) ∧
+                      firstEigenvalue Quintic.base.moduli - firstEigenvalue x ≥ 648e-4 * r ^ 2) ∧
+          ∀ ε ≤ 79484e-11,
+            firstEigenvalue Quintic.base.moduli - firstEigenvalue x ≤ ε →
+              ∃ r, Deformed d x r ∧ 0 ≤ r ∧ r < 32845e-6 ∧ r ≤ √(ε / 648e-4) ∧ (r = 0 ↔ x = Quintic.base.moduli)
+'Bolza.Geo.MarkedPeriods.toBetti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bolza.Geo.same_eigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bolza.Geo.bolza' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Bolza.Geo.bolza_stability' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]

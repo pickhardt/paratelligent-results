@@ -1,0 +1,33 @@
+=== (A) favourable count, Lemma 4.1: complete enumeration of all labellings
+  d=1 q=3:  enumerated         8   formula         8   MATCH
+  d=1 q=5:  enumerated        64   formula        64   MATCH
+  d=1 q=7:  enumerated       216   formula       216   MATCH
+  d=1 q=11:  enumerated      1000   formula      1000   MATCH
+  d=2 q=3:  enumerated      1536   formula      1536   MATCH
+
+=== (B) danger fraction, Lemma 4.3: all outside labels for three favourable S
+  r=3 q=7:  21/1029 = 0.02040816   claim q^-2 = 0.02040816   EXACT
+  r=4 q=11:  363/43923 = 0.00826446   claim q^-2 = 0.00826446   EXACT
+  r=5 q=11:  3993/483153 = 0.00826446   claim q^-2 = 0.00826446   EXACT
+
+=== (C) Isotropy Cap, Theorem 3.2: every (r+1)-set, at m = 2r^2
+  r=3 q=7 m=18:  C(m,r)=816, parents=3060
+    trial 0: |fav|/C=0.09559  |F|/C=0.05882  (claim >= 1/(64r) = 0.00521)  max facets=2  OK  dist={0: 2424, 1: 552, 2: 84}
+    trial 1: |fav|/C=0.10049  |F|/C=0.08578  (claim >= 1/(64r) = 0.00521)  max facets=2  OK  dist={0: 2153, 1: 764, 2: 143}
+  r=4 q=11 m=32:  C(m,r)=35960, parents=201376
+    trial 0: |fav|/C=0.05448  |F|/C=0.04380  (claim >= 1/(64r) = 0.00391)  max facets=2  OK  dist={0: 161613, 1: 35426, 2: 4337}
+    trial 1: |fav|/C=0.06288  |F|/C=0.03521  (claim >= 1/(64r) = 0.00391)  max facets=2  OK  dist={0: 169215, 1: 28874, 2: 3287}
+
+=== (D) degree-e cap, Theorem 6.3: every (r+1)-set
+  e=2 r=3 q=7 m=14: |F|/C=0.1016  max facets=2 (cap 2, ATTAINED)  OK  dist={0: 656, 1: 283, 2: 62}
+  e=2 r=3 q=7 m=14: |F|/C=0.0440  max facets=2 (cap 2, ATTAINED)  OK  dist={0: 844, 1: 138, 2: 19}
+  e=3 r=3 q=7 m=14: |F|/C=0.1071  max facets=3 (cap 3, ATTAINED)  OK  dist={0: 639, 1: 304, 2: 49, 3: 9}
+  e=3 r=3 q=7 m=14: |F|/C=0.0495  max facets=3 (cap 3, ATTAINED)  OK  dist={0: 822, 1: 161, 2: 17, 3: 1}
+  e=3 r=3 q=11 m=14: |F|/C=0.0852  max facets=3 (cap 3, ATTAINED)  OK  dist={0: 694, 1: 278, 2: 24, 3: 5}
+  e=3 r=3 q=11 m=14: |F|/C=0.0549  max facets=3 (cap 3, ATTAINED)  OK  dist={0: 801, 1: 182, 2: 16, 3: 2}
+  e=4 r=3 q=11 m=14: |F|/C=0.0632  max facets=3 (cap 4)  OK  dist={0: 776, 1: 199, 2: 24, 3: 2}
+  e=4 r=3 q=11 m=14: |F|/C=0.0549  max facets=3 (cap 4)  OK  dist={0: 797, 1: 191, 2: 10, 3: 3}
+  e=3 r=4 q=11 m=12: |F|/C=0.0505  max facets=3 (cap 3, ATTAINED)  OK  dist={0: 609, 1: 167, 2: 15, 3: 1}
+  e=3 r=4 q=11 m=12: |F|/C=0.0626  max facets=3 (cap 3, ATTAINED)  OK  dist={0: 586, 1: 167, 2: 36, 3: 3}
+
+ALL CHECKS PASSED

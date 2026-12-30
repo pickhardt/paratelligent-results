@@ -1,0 +1,3 @@
+# Optional third-party CAS audit only; the primary Python and Rust checks
+# have no third-party dependencies.
+sympy==1.14.0
