@@ -1,0 +1,7 @@
+nodes 47259, depth 70, target leaves 77, rejected leaves 23553
+grouped leaves 1099, inequalities 24729, rows 99041, largest upper endpoint -19154702/17592186044416
+Rejected target claim at root
+Rejected unavailable upper row
+Rejected false dual inequality
+Rejected truncated tree
+Rejected incomplete case coverage

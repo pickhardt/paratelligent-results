@@ -1,0 +1,6 @@
+Seed [8, 10, 12] rows 816
+Seed [24, 27, 28] rows 24
+Seed [24, 27] rows 16
+Seed [24, 31] rows 304
+1160 rows; 1158 distinct. All five case files and six leaf files match.
+python3 marking_search/regenerate.py  6.46s user 0.37s system 84% cpu 8.125 total

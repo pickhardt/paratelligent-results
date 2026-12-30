@@ -1,0 +1,131 @@
+@Teichmuller.classical_maximum : ∀ {k : QuarticAnalysis} (t : Teichmuller k) {Y : Type} [inst : MetricSpace Y],
+  (2.6779329066 ≤ Hexagonal.first Y → ClassicalAt t.chart Y) →
+    Hexagonal.first Y ≤ Hexagonal.first (Hexagonal.Glued Hexagonal.reference) ∧
+      (Hexagonal.first Y = Hexagonal.first (Hexagonal.Glued Hexagonal.reference) ↔
+        Nonempty (Y ≃ᵢ Hexagonal.Glued Hexagonal.reference))
+'Klein.Hexagonal.Poisson.Teichmuller.classical_maximum' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]
+structure Klein.Hexagonal.Poisson.QuarticAnalysis : Type
+number of parameters: 0
+fields:
+  Klein.Hexagonal.Poisson.QuarticAnalysis.scalar : QuarticSpectrum
+  Klein.Hexagonal.Poisson.QuarticAnalysis.weyl : Stability.Tiles.Triangulation.Standard.MirrorCut.Stokes.WeylLemma
+      self.scalar.inputs
+  Klein.Hexagonal.Poisson.QuarticAnalysis.potential : Core.Cylinder.PotentialExists Hexagonal.reference_data
+  Klein.Hexagonal.Poisson.QuarticAnalysis.wolpert : Core.Cylinder.WolpertCrossing Hexagonal.reference_data
+      self.scalar.inputs
+constructor:
+  Klein.Hexagonal.Poisson.QuarticAnalysis.mk (scalar : QuarticSpectrum)
+    (weyl : Stability.Tiles.Triangulation.Standard.MirrorCut.Stokes.WeylLemma scalar.inputs)
+    (potential : Core.Cylinder.PotentialExists Hexagonal.reference_data)
+    (wolpert : Core.Cylinder.WolpertCrossing Hexagonal.reference_data scalar.inputs) : QuarticAnalysis
+structure Klein.Hexagonal.Poisson.QuarticSpectrum : Type
+number of parameters: 0
+fields:
+  Klein.Hexagonal.Poisson.QuarticSpectrum.uniformization : Stability.Tiles.Triangulation.UpperUniformization
+  Klein.Hexagonal.Poisson.QuarticSpectrum.levels : Quartic.Levels self.uniformization
+  Klein.Hexagonal.Poisson.QuarticSpectrum.first : self.levels.eigen 1 = quotientFirst
+  Klein.Hexagonal.Poisson.QuarticSpectrum.l : ℕ → ℝ
+  Klein.Hexagonal.Poisson.QuarticSpectrum.geodesics : Geodesics Order.quartic self.l
+  Klein.Hexagonal.Poisson.QuarticSpectrum.selberg : StandardTrace (fun i => self.levels.eigen (i + 1)) self.l
+  Klein.Hexagonal.Poisson.QuarticSpectrum.estimate : Stability.Tiles.Triangulation.Standard.Broken.SobolevBound
+  Klein.Hexagonal.Poisson.QuarticSpectrum.third : ∀ (n : ℕ),
+      ContDiffOn ℝ 3 (Stability.Tiles.Triangulation.Standard.Broken.diskRead self.uniformization (self.levels.f n))
+        (Metric.ball 0 1)
+constructor:
+  Klein.Hexagonal.Poisson.QuarticSpectrum.mk (uniformization : Stability.Tiles.Triangulation.UpperUniformization)
+    (levels : Quartic.Levels uniformization) (first : levels.eigen 1 = quotientFirst) (l : ℕ → ℝ)
+    (geodesics : Geodesics Order.quartic l) (selberg : StandardTrace (fun i => levels.eigen (i + 1)) l)
+    (estimate : Stability.Tiles.Triangulation.Standard.Broken.SobolevBound)
+    (third :
+      ∀ (n : ℕ),
+        ContDiffOn ℝ 3 (Stability.Tiles.Triangulation.Standard.Broken.diskRead uniformization (levels.f n))
+          (Metric.ball 0 1)) :
+    QuarticSpectrum
+structure Klein.Hexagonal.Poisson.Teichmuller (k : QuarticAnalysis) : Type
+number of parameters: 1
+fields:
+  Klein.Hexagonal.Poisson.Teichmuller.coordinates : Hexagonal.LocalCoordinates Parameter
+  Klein.Hexagonal.Poisson.Teichmuller.developed : ∀ (h : Parameter),
+      65e-3 ≤ ‖h‖ →
+        ‖h‖ ≤ 0.14 →
+          Core.Cylinder.Uniformized Hexagonal.reference_data k.scalar.inputs (seedOf h) (self.coordinates.P h)
+  Klein.Hexagonal.Poisson.Teichmuller.realized : ∀ (h : Parameter),
+      0 < ‖h‖ →
+        ∀ (r : ‖h‖ ≤ 65e-3),
+          G ≤ Hexagonal.first (Hexagonal.Glued (self.coordinates.P h)) →
+            Hexagonal.Comparison.Realization k.source h (self.coordinates.P h) r
+constructor:
+  Klein.Hexagonal.Poisson.Teichmuller.mk {k : QuarticAnalysis} (coordinates : Hexagonal.LocalCoordinates Parameter)
+    (developed :
+      ∀ (h : Parameter),
+        65e-3 ≤ ‖h‖ →
+          ‖h‖ ≤ 0.14 → Core.Cylinder.Uniformized Hexagonal.reference_data k.scalar.inputs (seedOf h) (coordinates.P h))
+    (realized :
+      ∀ (h : Parameter),
+        0 < ‖h‖ →
+          ∀ (r : ‖h‖ ≤ 65e-3),
+            G ≤ Hexagonal.first (Hexagonal.Glued (coordinates.P h)) →
+              Hexagonal.Comparison.Realization k.source h (coordinates.P h) r) :
+    Teichmuller k
+def Klein.Hexagonal.Poisson.ClassicalAt : Hexagonal.Chart Parameter → (Y : Type) → [inst : MetricSpace Y] → Prop :=
+fun P Y [MetricSpace Y] =>
+  ∃ p x S x l G, ∃ (h : GenusThree S), ∃ H, Nonempty (SurfaceFacts P.atlas (Hexagonal.forget p) h H)
+structure Klein.Fuchs.SurfaceFacts {S : SurfaceGroup} {l : ℕ → ℝ} {G : Geodesics S l} {X M E : Type}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {K : X} {model : E → X} (atlas : Pants.Atlas M K model) (x : X)
+  (h : GenusThree S) (H : Homology G) : Type 1
+number of parameters: 14
+fields:
+  Klein.Fuchs.SurfaceFacts.lam : ℕ → ℝ
+  Klein.Fuchs.SurfaceFacts.first : self.lam 0 = Closed.first ⋯ ⋯
+  Klein.Fuchs.SurfaceFacts.ordered : Monotone self.lam
+  Klein.Fuchs.SurfaceFacts.sorted : Monotone l
+  Klein.Fuchs.SurfaceFacts.frames : Bracket.FrameBundle self.lam
+  Klein.Fuchs.SurfaceFacts.selberg : StandardTrace self.lam l
+  Klein.Fuchs.SurfaceFacts.pieces : ∀ (c : Primitive.L), List.Nodup c → H.cycles.embedded c → Nonempty (CutPieces h H c)
+  Klein.Fuchs.SurfaceFacts.surround : ∀ (q : CellComparison.Triple H.cycles), Surround h H q
+  Klein.Fuchs.SurfaceFacts.outline : ∀ (q : CellComparison.Triple H.cycles), Pants.Weave.Paving.Outline H.anchor ⋯
+  Klein.Fuchs.SurfaceFacts.torus : ∀ (c : Primitive.L),
+      List.length c = 1 →
+        ∀ (P : CutPieces h H c) (n : ℕ) (hn : n < P.parts.cells.length),
+          P.parts.cells[n].genus = 1 → Nonempty (TorusFacts H (P.piece n))
+  Klein.Fuchs.SurfaceFacts.textbook : (∀ (i : ℕ), 3.92932 < l i) →
+      l 18 < 4.19 →
+        Free (CellComparison.Kernel.catalog (kernels ⋯ ⋯ ⋯)).supports →
+          CellComparison.Textbook atlas x (CellComparison.Kernel.curves (planeOf h H ⋯) (kernels ⋯ ⋯ ⋯) ⋯)
+constructor:
+  Klein.Fuchs.SurfaceFacts.mk {S : SurfaceGroup} {l : ℕ → ℝ} {G : Geodesics S l} {X M E : Type} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] {K : X} {model : E → X} {atlas : Pants.Atlas M K model} {x : X} {h : GenusThree S}
+    {H : Homology G} (lam : ℕ → ℝ) (first : lam 0 = Closed.first ⋯ ⋯) (ordered : Monotone lam) (sorted : Monotone l)
+    (frames : Bracket.FrameBundle lam) (selberg : StandardTrace lam l)
+    (pieces : ∀ (c : Primitive.L), List.Nodup c → H.cycles.embedded c → Nonempty (CutPieces h H c))
+    (surround : ∀ (q : CellComparison.Triple H.cycles), Surround h H q)
+    (outline : ∀ (q : CellComparison.Triple H.cycles), Pants.Weave.Paving.Outline H.anchor ⋯)
+    (torus :
+      ∀ (c : Primitive.L),
+        List.length c = 1 →
+          ∀ (P : CutPieces h H c) (n : ℕ) (hn : n < P.parts.cells.length),
+            P.parts.cells[n].genus = 1 → Nonempty (TorusFacts H (P.piece n)))
+    (textbook :
+      (∀ (i : ℕ), 3.92932 < l i) →
+        l 18 < 4.19 →
+          Free (CellComparison.Kernel.catalog (kernels pieces surround outline)).supports →
+            CellComparison.Textbook atlas x
+              (CellComparison.Kernel.curves (planeOf h H ⋯) (kernels pieces surround outline) outline)) :
+    SurfaceFacts atlas x h H
+structure Klein.CellComparison.Textbook {X M E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {K : X} {model : E → X}
+  {lam : ℝ} {l : ℕ → ℝ} (atlas : Pants.Atlas M K model) (x : X) (C : CurveComparison.Curves lam l) : Prop
+number of parameters: 12
+fields:
+  Klein.CellComparison.Textbook.relations : CurveComparison.PantsRelations C
+  Klein.CellComparison.Textbook.determined : CurveComparison.LengthsAndTwists atlas x C
+  Klein.CellComparison.Textbook.glued : CurveComparison.GluedGroup C
+  Klein.CellComparison.Textbook.intersections : Pants.Weave.Paving.Joint.FormUpToSign C.deck
+constructor:
+  Klein.CellComparison.Textbook.mk {X M E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {K : X} {model : E → X}
+    {lam : ℝ} {l : ℕ → ℝ} {atlas : Pants.Atlas M K model} {x : X} {C : CurveComparison.Curves lam l}
+    (relations : CurveComparison.PantsRelations C) (determined : CurveComparison.LengthsAndTwists atlas x C)
+    (glued : CurveComparison.GluedGroup C) (intersections : Pants.Weave.Paving.Joint.FormUpToSign C.deck) :
+    CellComparison.Textbook atlas x C

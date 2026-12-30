@@ -1,0 +1,8 @@
+trace identity: error with +, 1472.4124333130637  with - (used) 1.9090917421845068e-13
+cr n o [ 0. -1. -0.] cr n s [-1.  0. -0.]
+seam reflections against translation, sign 1 3.552713678800501e-15 100.65123758277508
+seam reflections against translation, sign -1 54.5798343942555 1.4210854715202004e-14
+lo n n1 1.6685185538222564 1.6685185538222564
+excluded crossing case: |<n,m>| between 0.7443955078626037 and 0.8353260299515166 (disjoint axes need at least 1)
+largest cosh of a seam 1.4262912659859228 (Lean uses 1.44)
+smallest cosh between two cuff lifts 1.2833382396231967 (Lean uses 1.22)

@@ -1,0 +1,4 @@
+lengths/8s:  0.9999999999999994 1.0
+angle 0.5290770885150098 largest distance from integers 9.992007221626409e-16 entries [np.int64(-1), np.int64(0), np.int64(1)] rank 12
+crossings per curve {np.int64(8)} {np.int64(8)}
+numbering: {1: [0, 6, 10, 11, 12, 18, 19, 2, 1, 15, 4, 13, 7, 8, 3, 5, 20, 9, 14, 16, 17], -1: [0, 7, 9, 19, 1, 8, 11, 14, 12, 17, 4, 5, 6, 18, 3, 13, 16, 10, 2, 20, 15]}

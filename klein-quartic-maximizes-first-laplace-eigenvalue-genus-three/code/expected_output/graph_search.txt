@@ -1,0 +1,1 @@
+seeds k=3:80 k=4:104 k=5:76, illegal seeds skipped 1728, nodes 10883892, 19-sets found 0

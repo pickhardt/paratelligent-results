@@ -9,6 +9,7 @@ Each folder has a README with info about the results and the papers.
 | [daisy-turan-density](daisy-turan-density/) | Combinatorics | The Turán density of the (t, t−1)-daisy, up to a constant depending on t | Here |
 | [dixmier-a3](dixmier-a3/) | Algebra | An explicit counterexample to the Dixmier conjecture in dimension three | Here |
 | [bolza-surface-maximizes-first-laplace-eigenvalue-genus-two](bolza-surface-maximizes-first-laplace-eigenvalue-genus-two/) | Geometry | The Bolza surface has the largest spectral gap in genus two, formalized in Lean assuming classical theorems | Here |
+| [klein-quartic-maximizes-first-laplace-eigenvalue-genus-three](klein-quartic-maximizes-first-laplace-eigenvalue-genus-three/) | Geometry | The Klein quartic has the largest spectral gap in genus three, formalized in Lean assuming classical theorems | Here |
 | [closest-curve-to-sphere](closest-curve-to-sphere/) | Geometry | The closed curve of length 4π closest to the sphere | [closest-curve-to-sphere](https://github.com/pickhardt/closest-curve-to-sphere) |
 | [erdos-1189](erdos-1189/) | Number theory | A solution of Erdős Problem 1189 on irreducible covering sets | None |
 | [unsupported-cyclotomic-divisors](unsupported-cyclotomic-divisors/) | Number theory | Integer tiles with an unsupported cyclotomic divisor at three primes | [unsupported-cyclotomic-divisors-at-three-primes](https://github.com/pickhardt/unsupported-cyclotomic-divisors-at-three-primes) |

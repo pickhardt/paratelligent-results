@@ -1,0 +1,1 @@
+54 hexagons satisfy every field; shortest arc in another class 5.7410 > 4.19
